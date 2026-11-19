@@ -47,7 +47,6 @@ local ide               = 'positron'
 -- See https://wiki.hypr.land/Configuring/Basics/Autostart/
 hl.on("hyprland.start", function () 
    hl.exec_cmd("dbus-update-activation-environment --systemd --all")
-   hl.exec_cmd("~/.local/share/quickshell-lockscreen/randomize-theme.sh")
    hl.exec_cmd("hyprpaper")
    hl.exec_cmd("hyprpolkitagent")
    hl.exec_cmd("waybar")
@@ -138,6 +137,16 @@ hl.config({
             size      = 3,
             passes    = 1,
             vibrancy  = 0.1696,
+        },
+
+        -- Window wobble (Hyprland 0.57+), off by default
+        wobble = {
+            enabled   = true,
+            -- stiffness = 200,  -- spring stiffness
+            -- damping   = 12,   -- lower = wobblier/longer
+            -- mass      = 1,
+            -- intensity = 0.2,  -- 0-2
+            -- mesh      = 12,   -- vertices per edge, 2-32
         },
     },
 

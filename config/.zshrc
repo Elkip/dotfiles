@@ -21,6 +21,7 @@ RPROMPT='%F{244}%D{%H:%M:%S}%f'
 
 export EDITOR=vim
 export CHROME_BIN=/usr/bin/chromium
+export TERM=xterm-256color
 # Aliases
 alias vi='vim'
 alias ls='eza --icons -lah'

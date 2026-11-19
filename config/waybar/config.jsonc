@@ -21,6 +21,8 @@
         "memory",
         "pulseaudio",
         // "battery",
+        "custom/display#benq",
+        "custom/display#samsung",
         "custom/power"
     ],
     // Modules configuration
@@ -161,6 +163,20 @@
         "on-click-right": "pavucontrol",
         "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +2%",
         "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -2%"
+    },
+    "custom/display#benq": {
+        "exec": "$HOME/.config/waybar/scripts/display-toggle.sh status 'BNQ BenQ GW2790QT F1R00348019' BenQ",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 9,
+        "on-click": "$HOME/.config/waybar/scripts/display-toggle.sh click 'BNQ BenQ GW2790QT F1R00348019' BenQ"
+    },
+    "custom/display#samsung": {
+        "exec": "$HOME/.config/waybar/scripts/display-toggle.sh status 'Samsung Electric Company LS24DG30X H8CY502618' Samsung",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 9,
+        "on-click": "$HOME/.config/waybar/scripts/display-toggle.sh click 'Samsung Electric Company LS24DG30X H8CY502618' Samsung"
     },
     "custom/power": {
         "format" : "⏻ ",

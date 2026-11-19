@@ -15,6 +15,9 @@ export XDG_SESSION_TYPE="${XDG_SESSION_TYPE:-$(loginctl show-session $(loginctl 
 CONFIG_FILE="$HOME/.config/qylock/theme"
 if [ -n "$1" ]; then
     export QS_THEME="$1"
+elif [ -f "$DIR/time-theme.sh" ]; then
+    # Theme follows the time of day, see time-theme.sh
+    export QS_THEME="$(bash "$DIR/time-theme.sh")"
 elif [ -f "$CONFIG_FILE" ]; then
     export QS_THEME=$(cat "$CONFIG_FILE")
 else
