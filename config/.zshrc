@@ -30,7 +30,7 @@ alias confw='$EDITOR ~/.config/waybar/config.jsonc'
 alias confz='$EDITOR ~/.zshrc'
 alias confk='$EDITOR ~/.config/kitty/kitty.conf'
 alias dots='cd ~/Workspace/dotfiles'
-alias pydev='source Packages/Python/pydev/bin/activate'
+alias pydev='source ~/Packages/Python/pydev/bin/activate'
 
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 

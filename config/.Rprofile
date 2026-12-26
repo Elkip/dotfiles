@@ -1,7 +1,7 @@
 # Inspired by: https://www.r-bloggers.com/2014/09/fun-with-rprofile-and-customizing-r-startup/
 
 # Custom path for R packages
-.libPaths("/home/elkip/Packages/R/4.3")
+.libPaths("/home/elkip/Packages/R")
 
 options(max.print = 500)
 options(scipen = 10)

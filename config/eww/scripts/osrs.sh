@@ -6,8 +6,14 @@
 CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/eww/server.secret"
 [[ -f "$CONFIG" ]] && source "$CONFIG"
 
+# Keep every field the card reads, so errors display instead of breaking it
+fail() {
+  jq -cn --arg msg "$1" '{error: $msg, rsn: $msg, total_level: "--", combat_level: "--", rank: "--",
+    stats: {atk: "-", str: "-", def: "-", hp: "-", ranged: "-", magic: "-", prayer: "-"}}'
+}
+
 if [[ -z "$OSRS_RSN" ]]; then
-  echo '{"error":"no rsn configured"}'
+  fail "Set OSRS_RSN"
   exit 0
 fi
 
@@ -19,7 +25,7 @@ URL="https://secure.runescape.com/m=hiscore_oldschool_ironman/index_lite.ws?play
 
 DATA=$(curl -sf --max-time 10 "$URL" 2>/dev/null)
 if [[ -z "$DATA" ]]; then
-  echo '{"error":"fetch failed"}'
+  fail "Hiscores unavailable"
   exit 0
 fi
 
@@ -80,4 +86,4 @@ END {
     stats: .combat_stats,
     rank: .skills.Overall.rank
   }
-' 2>/dev/null || echo '{"error":"parse failed"}'
+' 2>/dev/null || fail "Parse failed"

@@ -33,6 +33,7 @@ Spicetify Theme: Rose Pine
  - mako, swaylock, swayidle, and wofi configs
  - ideavmrc for Jetbrains IDE vim configurations
  - kitty terminal 
+ - eww desktop widget: copy `server.secret.example` to `~/.config/eww/server.secret` and fill it in, then run `eww reload`
  - Waybar (reqiures waybar_media_display from cargo)
  - R settings - Rprofile and Renviron
  - zshrc
