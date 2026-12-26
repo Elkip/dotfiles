@@ -25,6 +25,11 @@ QT5:
 Spicetify Theme: Rose Pine
 
 #### Configs
+
+> **`laptop` branch:** single built-in display (`eDP-1`), no per-display toggles, slimmer Waybar, battery/backlight/power-profile modules, and hypridle dims after 5 min and suspends after 20 min on battery.
+>
+> **Qylock:** clone/unzip to `/opt/qylock`; the lock shell lives in `~/.local/share/quickshell-lockscreen` with `themes_link` pointing at `/opt/qylock/themes`. Run `config/qylock/setup-time-themes.sh` for the SDDM themes.
+
  - mako, swaylock, swayidle, and wofi configs
  - ideavmrc for Jetbrains IDE vim configurations
  - kitty terminal 

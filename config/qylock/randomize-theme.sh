@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Randomly selects a qylock theme on boot
 
-THEMES_DIR="$HOME/Downloads/qylock/themes"
+THEMES_DIR="/opt/qylock/themes"
 CONFIG_DIR="$HOME/.config/qylock"
 CONFIG_FILE="$CONFIG_DIR/theme"
 

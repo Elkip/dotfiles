@@ -7,25 +7,13 @@
 ------------------
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
-local primaryMonitor   = "desc:BNQ BenQ GW2790QT F1R00348019"
-local secondaryMonitor = "desc:Samsung Electric Company LS24DG30X H8CY502618"
-
+-- Laptop: single built-in panel
 hl.monitor({
-    output   = primaryMonitor,
-    mode     = "2560x1440@59.95",
+    output   = "eDP-1",
+    mode     = "preferred",
     position = "0x0",
     scale    = "1",
 })
-hl.monitor({
-    output   = secondaryMonitor,
-    mode     = "1920x1080@60",
-    position = "2560x0",
-    scale    = "1",
-})
-
--- Workspace-to-monitor bindings
-hl.workspace_rule({ workspace = "1", monitor = primaryMonitor })
-hl.workspace_rule({ workspace = "2", monitor = secondaryMonitor })
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -34,7 +22,7 @@ hl.workspace_rule({ workspace = "2", monitor = secondaryMonitor })
 local terminal          = 'kitty'
 local fileManager       = 'dolphin'
 local menu              = 'hyprlauncher -t'
-local webBrowser        = 'firefox'
+local webBrowser        = 'brave'
 local screenshot        = 'bash -c \'if command -v slurp >/dev/null 2>&1; then grim -g "$(slurp -d)" - | satty -f - --copy-command wl-copy --early-exit copy; else grim - | satty -f - --initial-tool crop --copy-command wl-copy --early-exit copy; fi\''
 local clipboard         = 'cliphist list | hyprlauncher -m | cliphist decode | wl-copy'
 local notepad           = 'gedit'
@@ -48,7 +36,6 @@ local ide               = 'positron'
 hl.on("hyprland.start", function () 
    hl.exec_cmd("dbus-update-activation-environment --systemd --all")
    hl.exec_cmd("hyprpaper")
-   hl.exec_cmd("hyprpolkitagent")
    hl.exec_cmd("waybar")
    hl.exec_cmd("nm-applet --indicator")
    hl.exec_cmd('gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"')

@@ -2,23 +2,18 @@
 # One-time setup for time-of-day qylock themes. Safe to re-run; re-run it
 # after changing the schedule in time-theme.sh so the login screen picks it up.
 #
-#   1. Moves the qylock repo from ~/Downloads to ~/.local/share/qylock
+#   1. Checks the qylock repo is in /opt/qylock
 #   2. Installs the scheduled themes for SDDM (login screen)
 #   3. Adds a systemd timer that switches the SDDM theme at each time boundary
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
-OLD_REPO="$HOME/Downloads/qylock"
-REPO="$HOME/.local/share/qylock"
+REPO="/opt/qylock"
 SDDM_THEMES="/usr/share/sddm/themes"
 SDDM_CONF="/etc/sddm.conf.d/theme.conf"
 BIN="/usr/local/bin/qylock-time-theme"
 
-# 1. Move the repo out of Downloads
-if [ -d "$OLD_REPO" ] && [ ! -e "$REPO" ]; then
-    mv "$OLD_REPO" "$REPO"
-    echo "Moved $OLD_REPO -> $REPO"
-fi
+# 1. The repo lives in /opt/qylock
 [ -d "$REPO/themes" ] || { echo "qylock themes not found in $REPO" >&2; exit 1; }
 
 # 2. Install the scheduled themes for SDDM
