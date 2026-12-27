@@ -1,0 +1,4 @@
+! option = symbols
+  laptop:shift_paging = +laptop(shift_paging)
+
+! include %S/evdev

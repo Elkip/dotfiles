@@ -1,0 +1,6 @@
+// Page Up/Down do nothing unless Shift is held
+partial modifier_keys
+xkb_symbols "shift_paging" {
+    replace key <PGUP> { type[Group1] = "TWO_LEVEL", symbols[Group1] = [ VoidSymbol, Prior ] };
+    replace key <PGDN> { type[Group1] = "TWO_LEVEL", symbols[Group1] = [ VoidSymbol, Next ] };
+};

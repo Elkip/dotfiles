@@ -250,6 +250,13 @@ hl.gesture({
     action = "workspace"
 })
 
+-- Built-in keyboard: Page Up/Down need Shift (~/.config/xkb/symbols/laptop)
+hl.device({
+    name       = "at-translated-set-2-keyboard",
+    kb_layout  = "us",
+    kb_options = "laptop:shift_paging",
+})
+
 -- Example per-device config
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/ for more
 hl.device({

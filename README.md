@@ -37,6 +37,7 @@ Spicetify Theme: Rose Pine
  - Waybar (reqiures waybar_media_display from cargo)
  - R settings - Rprofile and Renviron
  - zshrc
+ - xkb: `laptop:shift_paging` option makes Page Up/Down need Shift on the built-in keyboard (copy to `~/.config/xkb`)
 
 #### Scripts
  - clean_dos_formatting.sh - Remove special characters added by Windows
